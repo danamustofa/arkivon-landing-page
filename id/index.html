@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arkivon PDF Editor</title>
+    <meta name="description" content="Editor PDF untuk Windows yang berjalan penuh di komputer Anda. Gabung, kompres, tanda tangani, OCR, dan tutup NIK atau NPWP klien tanpa mengunggah dokumen.">
+    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/landing.css">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-pages" viewBox="0 0 20 20"><path d="M7 3.5h6.5l3 3v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z"/><path d="M13.5 3.5v3h3M3.5 6.5v10a1 1 0 0 0 1 1H13"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4" y="8.5" width="12" height="8.5" rx="1.5"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5M10 12v2"/></symbol>
+        <symbol id="i-sign" viewBox="0 0 20 20"><path d="M3 13.5c2.5 0 3.5-7 5.5-7s-.5 7 1.5 7 2-2.5 3-2.5 1.5 1.5 3.5 1.5M3 16.5h14"/></symbol>
+        <symbol id="i-mask" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M6 8h3M6 12h8"/><path d="M11 7.25h3.5v1.5H11z" fill="currentColor"/></symbol>
+        <symbol id="i-compress" viewBox="0 0 20 20"><path d="M4 4l4 4M8 4.5V8H4.5M16 16l-4-4M12 15.5V12h3.5M16 4l-4 4M12 4.5V8h3.5M4 16l4-4M8 15.5V12H4.5"/></symbol>
+        <symbol id="i-ocr" viewBox="0 0 20 20"><path d="M3.5 7V4.5a1 1 0 0 1 1-1H7M13 3.5h2.5a1 1 0 0 1 1 1V7M16.5 13v2.5a1 1 0 0 1-1 1H13M7 16.5H4.5a1 1 0 0 1-1-1V13M7 8h6M7 10.5h6M7 13h4"/></symbol>
+        <symbol id="i-convert" viewBox="0 0 20 20"><path d="M4 7h11l-3-3M16 13H5l3 3"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 20 20"><path d="M12.5 4.5l3 3L8 15H5v-3z"/><path d="M11 6l3 3"/></symbol>
+        <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 9v4.5M10 6.5v.01"/></symbol>
+        <symbol id="i-flow" viewBox="0 0 20 20"><rect x="3" y="3.5" width="5" height="5" rx="1"/><rect x="12" y="11.5" width="5" height="5" rx="1"/><path d="M8 6h3.5a2 2 0 0 1 2 2v3.5"/></symbol>
+        <symbol id="i-download" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+    </defs>
+</svg>
+
+<header class="top">
+    <div class="wrap">
+        <a href="/id/" aria-label="Arkivon PDF Editor, beranda"><img src="/assets/arkivon-logo.svg" alt="Arkivon PDF Editor" width="102" height="28"></a>
+        <nav aria-label="Navigasi utama">
+            <a href="#alat">Alat</a>
+            <a href="#privasi">Privasi</a>
+            <a href="#lisensi">Lisensi</a>
+            <a href="#faq">FAQ</a>
+            <a href="#kontak">Hubungi kami</a>
+            <div class="lang" aria-label="Bahasa"><a href="/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/id/" aria-current="true">ID</a></div>
+            <a class="btn js-download" href="/updates/win/Arkivon-PDF-Editor-Setup-2.9.2-arkivon.2.exe">Unduh</a>
+            <details class="menu">
+                <summary aria-label="Buka menu"><svg class="ic"><use href="#i-menu"/></svg></summary>
+                <div class="menu-panel">
+                    <a href="#alat">Alat</a>
+                    <a href="#privasi">Privasi</a>
+                    <a href="#lisensi">Lisensi</a>
+                    <a href="#faq">Pertanyaan umum</a>
+                    <a href="#kontak">Hubungi kami</a>
+                    <div class="lang" aria-label="Bahasa"><a href="/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/id/" aria-current="true">ID</a></div>
+                </div>
+            </details>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="wrap">
+            <h1>Semua alat PDF kantor, berjalan penuh di komputer Anda</h1>
+            <p class="lead">Gabung, kompres, tanda tangani, OCR, dan tutup NIK atau NPWP klien sebelum berkas dibagikan. Arkivon PDF Editor untuk Windows bekerja tanpa akun dan tidak pernah mengunggah dokumen.</p>
+            <div class="actions">
+                <a class="btn js-download" href="/updates/win/Arkivon-PDF-Editor-Setup-2.9.2-arkivon.2.exe"><svg class="ic"><use href="#i-download"/></svg>Unduh untuk Windows</a>
+                <a class="btn btn-quiet" href="#alat">Lihat semua alat</a>
+            </div>
+            <p class="meta"><span>Windows 10 dan 11, 64-bit</span><span>Versi terbaru <span class="plate js-version">2.9.2-arkivon.2</span></span></p>
+
+            <div class="stage">
+                <div class="window">
+                    <div class="titlebar" aria-hidden="true">
+                        <span>Arkivon PDF Editor</span>
+                        <svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg>
+                        <svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg>
+                        <svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg>
+                    </div>
+                    <div class="screen">
+                        <img src="/assets/app-tools.png" width="1440" height="900" alt="Jendela Arkivon PDF Editor dengan daftar alat di kiri: PDF Text Editor, Merge, Compare, Compress, Convert, OCR, Mask Data, dan alat tanda tangan serta keamanan dokumen">
+                        <div class="pick" aria-hidden="true"></div>
+                        <div class="doc" role="img" aria-label="Contoh faktur pajak di Mask Data: nomor faktur, nama perusahaan, NPWP, nama pembeli, dan NIK ditemukan lalu ditutup blok hitam">
+                            <div class="page" aria-hidden="true">
+                                <div class="scan"></div>
+                                <div class="page-head"><b>Faktur Pajak</b><span>No. seri <span class="m" style="--i:0">010.000-26.00004812</span></span></div>
+                                <p class="party">Pengusaha Kena Pajak</p>
+                                <div class="field"><span>Nama</span><span><span class="m" style="--i:1">PT Sinar Abadi Logistik</span></span></div>
+                                <div class="field"><span>NPWP</span><span><span class="m" style="--i:2">01.234.567.8-012.000</span></span></div>
+                                <div class="field"><span>Alamat</span><span>Jl. Gatot Subroto Kav. 21, Jakarta Selatan</span></div>
+                                <p class="party">Pembeli</p>
+                                <div class="field"><span>Nama</span><span>Ibu <span class="m" style="--i:3">Ratna Wulandari</span></span></div>
+                                <div class="field"><span>NIK</span><span><span class="m" style="--i:4">3175 0412 8803 0001</span></span></div>
+                                <div class="field"><span>Alamat</span><span>Jl. Kemang Raya No. 8, Jakarta Selatan</span></div>
+                                <div class="lines">
+                                    <div class="line"><span>Jasa konsultasi pajak, Oktober 2026</span><span>Rp 12.500.000</span></div>
+                                    <div class="line"><span>Penyusunan SPT Masa PPN</span><span>Rp 3.750.000</span></div>
+                                    <div class="line"><span>PPN 12%</span><span>Rp 1.950.000</span></div>
+                                    <div class="line"><span>Jumlah</span><span>Rp 18.200.000</span></div>
+                                </div>
+                                <p class="result"><span class="plate">Mask Data</span>5 data ditutup, teks lain tetap bisa dipilih</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mask-data">
+        <div class="wrap pair">
+            <div>
+                <div class="intro">
+                    <h2>Tutup data klien sebelum PDF dikirim</h2>
+                    <p class="lead">Mask Data mencari NIK, NPWP, NITKU, nomor faktur pajak, NOP PBB, NTPN, nomor rekening, email, nomor telepon, nama perusahaan, dan nama orang, lalu menghapusnya dari berkas.</p>
+                </div>
+                <ul class="facts">
+                    <li><span><b>Periksa dulu, baru tutup.</b> Pindai menampilkan setiap temuan per halaman, dan Anda bisa melepas centang data yang tetap boleh terlihat.</span></li>
+                    <li><span><b>Dihapus, bukan ditimpa.</b> Karakter aslinya hilang dari isi PDF, begitu juga dari metadata, bookmark, lampiran, komentar, field formulir, dan tag.</span></li>
+                    <li><span><b>NIK diperiksa.</b> Kode provinsi dan tanggal lahir dicocokkan, jadi angka 16 digit lain tidak ikut tertutup.</span></li>
+                    <li><span><b>Berkas scan juga bisa.</b> Template siap pakai menjalankan OCR lalu Mask Data, sehingga angka di dalam gambar ikut hilang.</span></li>
+                </ul>
+            </div>
+
+            <!-- Working demo: the checkboxes and the style switch drive the preview through CSS :has(), no script -->
+            <form class="sp" aria-labelledby="sp-title" onsubmit="return false">
+                <div class="sp-head">
+                    <h3 id="sp-title">Hasil pindai</h3>
+                    <span class="plate">7 temuan, 2 halaman</span>
+                </div>
+                <fieldset class="seg">
+                    <legend>Gaya penutup</legend>
+                    <div class="seg-opts">
+                        <input type="radio" name="gaya" id="g-box" checked><label for="g-box">Blok hitam</label>
+                        <input type="radio" name="gaya" id="g-label"><label for="g-label">Label</label>
+                        <input type="radio" name="gaya" id="g-part"><label for="g-part">Sebagian</label>
+                    </div>
+                </fieldset>
+                <div class="hits">
+                    <p class="hp">Halaman 1</p>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">NPWP</span><span class="val" data-label="[NPWP-1]" data-part="01.2••••••••.000">01.234.567.8-012.000</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">NIK</span><span class="val" data-label="[NIK-1]" data-part="3175 •••• •••• 0001">3175 0412 8803 0001</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">Perusahaan</span><span class="val" data-label="[PERUSAHAAN-1]" data-part="PT S••••••••••••••tik">PT Sinar Abadi Logistik</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">Nama</span><span class="val" data-label="[NAMA-1]" data-part="Rat•••••••••ari">Ratna Wulandari</span></label>
+                    <p class="hp">Halaman 2</p>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">NPWP</span><span class="val" data-label="[NPWP-1]" data-part="01.2••••••••.000">01.234.567.8-012.000</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">Email</span><span class="val" data-label="[EMAIL-1]" data-part="rat•••••••••••••co.id">ratna.w@sinarabadi.co.id</span></label>
+                    <label class="hit"><input type="checkbox"><span class="kind">Perusahaan</span><span class="val" data-label="[PERUSAHAAN-2]" data-part="CV M•••••••••••••••tara">CV Mitra Pajak Nusantara</span></label>
+                </div>
+                <p class="sp-sum">Akan ditutup:<span class="sp-count"></span>data. Nilai yang sama mendapat label yang sama.</p>
+            </form>
+        </div>
+    </section>
+
+    <section id="kompresi" class="tint">
+        <div class="wrap">
+            <div class="pair">
+                <div class="intro">
+                    <h2>Kecilkan berkas untuk unggahan tanpa membuat teks buram</h2>
+                    <p class="lead">Pilih tingkat kompresi 1 sampai 9 sesuai kebutuhan. Arkivon merampingkan berkas tanpa menurunkan resolusi gambar, dan hanya menyimpan hasil yang benar-benar lebih kecil. Semua halaman tetap utuh.</p>
+                </div>
+                <div class="shrink">
+                    <div class="bench">
+                        <h3>Dokumen hasil scan, 286 halaman</h3>
+                        <div class="bars num">
+                            <div class="bar"><div class="track"><i style="--r:1"></i></div><span>Asli <b>31,04 MB</b></span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.343"></i></div><span>Level 5 <b>10,65 MB</b>, turun 66%</span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.281"></i></div><span>Level 9 <b>8,72 MB</b>, turun 72%</span></div>
+                        </div>
+                    </div>
+                    <div class="bench">
+                        <h3>SPT berbentuk vektor, 206 halaman</h3>
+                        <div class="bars num">
+                            <div class="bar"><div class="track"><i style="--r:1"></i></div><span>Asli <b>46,90 MB</b></span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.448"></i></div><span>Level 5 <b>21,01 MB</b>, turun 55%</span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.396"></i></div><span>Level 9 <b>18,55 MB</b>, turun 60%</span></div>
+                        </div>
+                    </div>
+                    <div class="bench"><p>Hasil uji tim Arkivon pada dua berkas nyata. Hasil untuk berkas lain bisa berbeda.</p></div>
+                </div>
+            </div>
+
+            <div class="engine">
+                <figure class="pipe" aria-label="Cara kompresi bekerja: berkas dianalisis, gambar dikompres ulang pada resolusi aslinya, layer yang tidak terpakai dibuang, dan hasil hanya disimpan bila lebih kecil. Pada contoh ini 31,04 MB menjadi 10,65 MB dan 286 halaman tetap utuh." data-dec="," data-steps="Menganalisis|Mengompres ulang gambar|Membuang layer tak terpakai|Membandingkan ukuran|Turun 66%, 286 halaman utuh">
+                    <div class="pipe-head" aria-hidden="true">
+                        <div class="pipe-file"><svg class="ic"><use href="#i-pages"/></svg><div><b>Dokumen hasil scan</b><small>286 halaman</small></div></div>
+                        <div class="pipe-size"><b class="js-size">10,65 MB</b><span class="plate pipe-status js-status">Turun 66%, 286 halaman utuh</span></div>
+                    </div>
+                    <div class="pipe-track" aria-hidden="true"><span class="pipe-dot"></span></div>
+                    <ol class="pipe-steps">
+                        <li><span class="n">01</span><b>Analisis</b><small>Memetakan setiap gambar dan layer di berkas</small></li>
+                        <li><span class="n">02</span><b>Kompres ulang gambar</b><small>Disandikan ulang pada resolusi aslinya</small></li>
+                        <li><span class="n">03</span><b>Buang layer tak terpakai</b><small>Data yang tidak tampil di halaman mana pun</small></li>
+                        <li><span class="n">04</span><b>Simpan bila lebih kecil</b><small>Bila tidak, berkas asli Anda tetap dipakai</small></li>
+                    </ol>
+                </figure>
+
+                <figure class="levels">
+                    <h3>Tingkat kompresi <span class="plate">1-9</span></h3>
+                    <div class="lv" aria-hidden="true">
+                        <div class="lv-bars"><i style="--l:1"></i><i style="--l:2"></i><i style="--l:3"></i><i style="--l:4"></i><i style="--l:5"></i><i style="--l:6"></i><i style="--l:7"></i><i style="--l:8"></i><i style="--l:9"></i></div>
+                        <span class="lv-doc"></span>
+                    </div>
+                    <div class="lv-scale" aria-hidden="true"><span>1</span><span>5</span><span>9</span></div>
+                    <figcaption>Level 1 paling ringan, level 9 menghasilkan berkas terkecil. Jumlah halaman tidak pernah berubah.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="privasi">
+        <div class="wrap">
+            <div class="intro">
+                <h2>Dokumen Anda tidak pernah meninggalkan komputer</h2>
+                <p class="lead">Setiap halaman diproses langsung di komputer Anda. Internet hanya dipakai untuk memeriksa lisensi dan pembaruan, tidak pernah untuk dokumen.</p>
+            </div>
+
+            <figure class="net" aria-label="Diagram koneksi: dokumen dan seluruh pemrosesan PDF tetap di komputer Anda. Hanya pemeriksaan lisensi dan pembaruan yang terhubung ke server Arkivon, tanpa dokumen.">
+                <div class="node">
+                    <p class="node-title">Komputer Anda</p>
+                    <div class="lane" aria-hidden="true"><span class="lane-end">Disk</span><span class="lane-track"><b class="pkt file"></b></span><span class="lane-end">Arkivon</span></div>
+                    <ul>
+                        <li><span>Arkivon PDF Editor</span><span class="st go">Lisensi dan pembaruan</span></li>
+                        <li><span>Pemrosesan PDF</span><span class="st no">Sepenuhnya offline</span></li>
+                        <li><span>OCR</span><span class="st no">Sepenuhnya offline</span></li>
+                        <li><span>Dokumen Anda</span><span class="st stay">Tetap di komputer</span></li>
+                    </ul>
+                </div>
+                <div class="wire" aria-hidden="true">
+                    <div class="wire-line"><i class="rail"></i><span class="gate"><svg class="ic"><use href="#i-lock"/></svg><b class="gate-x"></b></span><b class="pkt file"></b><b class="pkt key"></b></div>
+                    <ul class="wire-legend">
+                        <li class="lg-file"><b class="chip file"></b><span>Dokumen berhenti di gembok</span></li>
+                        <li class="lg-key"><b class="chip key"></b><span>Hanya cek lisensi terenkripsi yang lewat</span></li>
+                    </ul>
+                </div>
+                <div class="node">
+                    <p class="node-title">Server Arkivon</p>
+                    <ul>
+                        <li class="ping"><span>Cek lisensi</span><span class="st ok">Valid</span></li>
+                        <li><span>Cek pembaruan</span></li>
+                    </ul>
+                </div>
+            </figure>
+
+            <div class="layers-wrap">
+                <svg class="rings" viewBox="0 0 400 400" role="img" aria-labelledby="rings-title">
+                    <title id="rings-title">Empat lapis perlindungan di sekitar dokumen Anda</title>
+                    <circle class="core" cx="200" cy="200" r="60"/>
+                    <circle class="ring" cx="200" cy="200" r="60"/>
+                    <circle class="ring d spin" style="--s:48s" cx="200" cy="200" r="100"/>
+                    <circle class="ring" cx="200" cy="200" r="140"/>
+                    <circle class="ring d spin rev" style="--s:80s" cx="200" cy="200" r="180"/>
+                    <circle class="pulse" cx="200" cy="200" r="200"/>
+                    <g class="orbit spin" style="--s:14s"><circle cx="200" cy="100" r="5"/></g>
+                    <g class="orbit spin rev" style="--s:24s"><circle cx="200" cy="60" r="4"/><circle cx="200" cy="340" r="4"/></g>
+                    <g class="orbit spin" style="--s:36s"><circle cx="20" cy="200" r="5"/></g>
+                    <rect class="paper" x="181" y="174" width="38" height="50" rx="3"/>
+                    <path class="ink" d="M189 186h22M189 194h22M189 202h14"/>
+                    <rect class="lock" x="207" y="211" width="18" height="14" rx="2"/>
+                    <path d="M210.5 211v-3.5a5.5 5.5 0 0 1 11 0v3.5" fill="none" stroke="#1b3558" stroke-width="2"/>
+                    <g class="badge"><circle cx="242.4" cy="157.6" r="11"/><text x="242.4" y="157.6">1</text></g>
+                    <g class="badge"><circle cx="270.7" cy="129.3" r="11"/><text x="270.7" y="129.3">2</text></g>
+                    <g class="badge"><circle cx="299" cy="101" r="11"/><text x="299" y="101">3</text></g>
+                    <g class="badge"><circle cx="327.3" cy="72.7" r="11"/><text x="327.3" y="72.7">4</text></g>
+                </svg>
+                <div>
+                    <ol class="layers">
+                        <li><div><b>Dokumen Anda</b><p>Dibuka, disunting, dan disimpan di disk Anda sendiri.</p></div></li>
+                        <li><div><b>Mesin lokal</b><p>Setiap alat, termasuk OCR, berjalan di dalam komputer ini.</p></div></li>
+                        <li><div><b>Tertutup untuk jaringan</b><p>Perangkat lain di jaringan kantor tidak bisa mengakses Arkivon atau dokumen yang sedang Anda kerjakan.</p></div></li>
+                        <li><div><b>Tanpa pelacakan</b><p>Tidak ada analitik dan tidak ada data pemakaian. Yang keluar hanya cek lisensi terenkripsi.</p></div></li>
+                    </ol>
+                    <p class="layers-note">Setiap rilis diuji agar semua alat bekerja dengan benar dan dokumen tetap di tempatnya.</p>
+                </div>
+            </div>
+
+            <div class="ledger">
+                <div>
+                    <h3>Dikirim saat cek lisensi</h3>
+                    <ul>
+                        <li>Kunci lisensi</li>
+                        <li>Kode perangkat anonim</li>
+                        <li>Nama komputer</li>
+                        <li>Versi Windows dan versi aplikasi</li>
+                    </ul>
+                </div>
+                <div class="never">
+                    <h3>Tidak pernah dikirim</h3>
+                    <ul>
+                        <li>File PDF Anda</li>
+                        <li>Isi dokumen dan nama berkas</li>
+                        <li>Hasil OCR dan data yang ditutup Mask Data</li>
+                        <li>Data pemakaian atau analitik</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="alat" class="tint">
+        <div class="wrap">
+            <div class="intro">
+                <h2>Satu aplikasi untuk semua urusan PDF kantor</h2>
+                <p class="lead">Dikelompokkan persis seperti di aplikasi, dengan antarmuka bahasa Indonesia dan Inggris.</p>
+            </div>
+            <dl class="index">
+                <div><svg class="ic"><use href="#i-pages"/></svg><dt>Halaman</dt><dd>Gabung, pisah (per halaman, ukuran, jumlah, bab, atau otomatis), putar, potong, urutkan ulang, hapus halaman dan halaman kosong, ekstrak halaman, nomor halaman, ukuran dan skala, tata letak multi-halaman, booklet, PDF Multi Tool</dd></div>
+                <div><svg class="ic"><use href="#i-lock"/></svg><dt>Keamanan</dt><dd>Tambah dan hapus kata sandi, ubah izin, watermark, stempel, redaksi manual dan otomatis, sanitasi, flatten, buka kunci formulir PDF</dd></div>
+                <div><svg class="ic"><use href="#i-sign"/></svg><dt>Tanda tangan</dt><dd>Gambar atau ketik tanda tangan, tanda tangan dengan sertifikat, hapus tanda tangan sertifikat, validasi tanda tangan</dd></div>
+                <div><svg class="ic"><use href="#i-mask"/></svg><dt>Mask Data</dt><dd>NIK, NPWP, NITKU, nomor faktur pajak, NOP PBB, NTPN, nama klien, perusahaan, dan orang. <a href="#mask-data">Selengkapnya</a></dd></div>
+                <div><svg class="ic"><use href="#i-compress"/></svg><dt>Kompresi</dt><dd>Level 1 sampai 9 dengan mesin kompresi sendiri. <a href="#kompresi">Lihat hasil uji</a></dd></div>
+                <div><svg class="ic"><use href="#i-ocr"/></svg><dt>OCR</dt><dd>PDF hasil scan menjadi bisa dicari dan disalin, dalam bahasa Indonesia dan Inggris, tanpa instalasi tambahan.</dd></div>
+                <div><svg class="ic"><use href="#i-convert"/></svg><dt>Konversi</dt><dd>PDF ke dan dari gambar, JSON, dan CBZ. PDF ke teks, CSV, dan video.</dd></div>
+                <div><svg class="ic"><use href="#i-edit"/></svg><dt>Penyuntingan</dt><dd>Editor teks (pratinjau), tambah teks dan gambar, anotasi, isi formulir, hapus anotasi dan gambar, warna dan kontras, tumpuk PDF, lampiran</dd></div>
+                <div><svg class="ic"><use href="#i-info"/></svg><dt>Informasi</dt><dd>Bandingkan dua PDF, info lengkap PDF, ubah metadata, sunting daftar isi, ekstrak gambar</dd></div>
+                <div><svg class="ic"><use href="#i-flow"/></svg><dt>Otomasi</dt><dd>Rangkai beberapa alat menjadi satu template, ganti nama berkas otomatis sesuai isinya</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section id="lisensi">
+        <div class="wrap">
+            <div class="intro">
+                <h2>Satu lisensi langganan, diaktifkan per komputer</h2>
+            </div>
+            <div class="terms">
+                <div><h3>Aktifkan di Pengaturan</h3><p>Masukkan kunci di Pengaturan, Lisensi. Tanpa lisensi aktif, PDF tetap bisa dibuka dan dibaca, tetapi semua alat terkunci.</p></div>
+                <div><h3>Offline hingga 14 hari</h3><p>Setelah cek terakhir, aplikasi tetap berjalan tanpa internet hingga 14 hari, lalu perlu tersambung sekali.</p></div>
+                <div><h3>Pindah komputer</h3><p>Lepas komputer ini membebaskan lisensi untuk dipakai di komputer lain.</p></div>
+            </div>
+            <div class="ask">
+                <p>Butuh lisensi untuk satu tim? Beri tahu jumlah komputernya, kami kirimkan penawaran.</p>
+                <a class="btn btn-quiet" href="#kontak">Minta penawaran</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="tint">
+        <div class="wrap pair">
+            <div class="intro">
+                <h2>Pertanyaan umum</h2>
+                <p class="lead">Hal yang paling sering ditanyakan sebelum memasang Arkivon.</p>
+            </div>
+            <div class="faq">
+                <details>
+                    <summary>Apakah dokumen saya dikirim ke server?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Tidak. Arkivon hanya memeriksa kunci lisensi, kode perangkat anonim, nama komputer, serta versi Windows dan aplikasi. File PDF, isi, dan nama dokumen tidak pernah dikirim.</p>
+                </details>
+                <details>
+                    <summary>Windows menampilkan peringatan saat instalasi?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Windows SmartScreen bisa menampilkan peringatan untuk aplikasi yang belum lama dirilis. Pilih Info selengkapnya, lalu Tetap jalankan.</p>
+                </details>
+                <details>
+                    <summary>Apakah perlu memasang aplikasi pendukung?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Tidak. Semua yang dibutuhkan Arkivon sudah ada di dalam installer.</p>
+                </details>
+                <details>
+                    <summary>Bisakah dipakai tanpa internet?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Bisa. Setelah cek lisensi terakhir, aplikasi tetap berjalan offline hingga 14 hari, lalu perlu tersambung sekali.</p>
+                </details>
+                <details>
+                    <summary>Bagaimana memindahkan lisensi ke komputer lain?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Buka Pengaturan, Lisensi, lalu pilih Lepas komputer ini. Setelah itu kunci yang sama bisa diaktifkan di komputer baru.</p>
+                </details>
+                <details>
+                    <summary>Apa yang terjadi bila lisensi berakhir?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>PDF tetap bisa dibuka dan dibaca, tetapi semua alat terkunci sampai lisensi aktif lagi.</p>
+                </details>
+                <details>
+                    <summary>Bagaimana pembaruan dipasang?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Pembaruan diunduh di latar belakang dan dipasang saat aplikasi ditutup, atau langsung lewat Mulai ulang sekarang. Menjalankan installer versi baru juga bisa.</p>
+                </details>
+                <details>
+                    <summary>Bagaimana cara menghapus aplikasi?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Lewat Pengaturan Windows, Aplikasi, Arkivon PDF Editor, Hapus instalan. Pengaturan pribadi Anda tetap disimpan, jadi siap dipakai lagi bila Arkivon dipasang ulang.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <div class="wrap pair">
+            <div>
+                <div class="intro">
+                    <h2>Bicara dengan tim Arkivon</h2>
+                    <p class="lead">Punya pertanyaan soal lisensi untuk tim, harga, atau cara Arkivon masuk ke alur kerja kantor Anda? Kirim pesan, kami akan membalas lewat email atau telepon.</p>
+                </div>
+                <ul class="facts">
+                    <li><span><b>Lisensi untuk tim.</b> Beri tahu berapa komputer yang membutuhkan Arkivon, kami siapkan penawarannya.</span></li>
+                    <li><span><b>Pertanyaan produk.</b> Dari Mask Data sampai kompresi, tanyakan apa saja sebelum memasang.</span></li>
+                    <li><span><b>Dibaca langsung.</b> Setiap pesan masuk langsung ke tim Arkivon.</span></li>
+                </ul>
+            </div>
+
+            <form class="cf" novalidate aria-labelledby="cf-title"
+                  data-sending="Mengirim..."
+                  data-sent="Terima kasih. Pesan Anda sudah kami terima dan akan segera kami balas."
+                  data-invalid="Periksa lagi kolom yang ditandai."
+                  data-limited="Terlalu banyak pesan dalam waktu singkat. Coba lagi sebentar lagi."
+                  data-failed="Pesan belum terkirim. Periksa koneksi Anda, lalu coba lagi."
+                  data-check-busy="Memeriksa bahwa Anda bukan robot..."
+                  data-check-done="Terverifikasi, tanpa layanan pihak ketiga."
+                  data-check-failed="Pemeriksaan anti-spam belum selesai. Muat ulang halaman lalu coba lagi.">
+                <h3 id="cf-title">Kirim pesan</h3>
+                <div class="cf-row">
+                    <div><label for="cf-name">Nama</label><input id="cf-name" name="name" autocomplete="name" required maxlength="120"></div>
+                    <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="190" pattern="[^@\s]+@[^@\s]+\.[^@\s]+"></div>
+                </div>
+                <div><label for="cf-phone">Nomor telepon <small>(opsional)</small></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="50" pattern="\+?[0-9][0-9 \(\)\.\-]{5,}"></div>
+                <div><label for="cf-message">Pesan</label><textarea id="cf-message" name="message" required minlength="10" maxlength="5000"></textarea></div>
+                <div class="trap" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+                <p class="cf-check" data-state="idle"><span class="cf-check-box" aria-hidden="true"></span><span class="cf-check-text">Pemeriksaan anti-spam, berjalan sendiri saat Anda mulai mengetik</span></p>
+                <div class="cf-foot">
+                    <button class="btn" type="submit">Kirim pesan</button>
+                    <p class="cf-status" role="status" aria-live="polite"></p>
+                </div>
+                <p class="cf-note">Data ini hanya kami pakai untuk membalas pesan Anda.</p>
+            </form>
+        </div>
+    </section>
+
+    <section id="unduh">
+        <div class="wrap">
+            <div class="install">
+                <div>
+                    <h2>Unduh Arkivon PDF Editor</h2>
+                    <p>Satu installer, langsung siap dipakai. Pembaruan diunduh otomatis di latar belakang dan dipasang saat aplikasi ditutup.</p>
+                    <div class="actions">
+                        <a class="btn js-download" href="/updates/win/Arkivon-PDF-Editor-Setup-2.9.2-arkivon.2.exe"><svg class="ic"><use href="#i-download"/></svg>Unduh untuk Windows</a>
+                    </div>
+                    <p class="meta">Versi <span class="plate js-version">2.9.2-arkivon.2</span></p>
+                </div>
+                <div>
+                    <dl class="reqs">
+                        <div><dt>Sistem</dt><dd>Windows 10 atau 11, 64-bit</dd></div>
+                        <div><dt>Ukuran installer</dt><dd>Sekitar 300 MB</dd></div>
+                        <div><dt>Ruang disk</dt><dd>Sekitar 700 MB setelah terpasang</dd></div>
+                        <div><dt>Hak akses</dt><dd>Administrator, hanya saat instalasi</dd></div>
+                    </dl>
+                    <small>Bila Windows SmartScreen menampilkan peringatan, pilih Info selengkapnya, lalu Tetap jalankan.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap foot">
+        <div>
+            <img src="/assets/arkivon-logo.svg" alt="Arkivon PDF Editor" width="102" height="28">
+            <p>Editor PDF untuk Windows yang berjalan penuh di komputer Anda.</p>
+        </div>
+        <nav aria-label="Produk">
+            <p>Produk</p>
+            <a href="#mask-data">Mask Data</a>
+            <a href="#kompresi">Kompresi</a>
+            <a href="#alat">Semua alat</a>
+        </nav>
+        <nav aria-label="Bantuan">
+            <p>Bantuan</p>
+            <a href="#lisensi">Lisensi</a>
+            <a href="#faq">Pertanyaan umum</a>
+            <a href="#kontak">Hubungi kami</a>
+            <a href="#unduh">Unduh</a>
+        </nav>
+    </div>
+    <div class="wrap legal">
+        <p>&copy; 2026 Arkivon. Arkivon PDF Editor dibangun di atas Stirling-PDF (lisensi MIT) dan tidak berafiliasi dengan Stirling PDF Inc. Font Plus Jakarta Sans dan IBM Plex Mono memakai <a href="/assets/fonts/OFL-PlusJakartaSans.txt">SIL Open Font License</a>.</p>
+    </div>
+</footer>
+
+<script src="/assets/landing.js"></script>
+</body>
+</html>

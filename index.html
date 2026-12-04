@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arkivon PDF Editor</title>
+    <meta name="description" content="A PDF editor for Windows that runs entirely on your computer. Merge, compress, sign, OCR and mask client IDs such as NIK and NPWP without uploading a single document.">
+    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/landing.css">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-pages" viewBox="0 0 20 20"><path d="M7 3.5h6.5l3 3v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z"/><path d="M13.5 3.5v3h3M3.5 6.5v10a1 1 0 0 0 1 1H13"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4" y="8.5" width="12" height="8.5" rx="1.5"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5M10 12v2"/></symbol>
+        <symbol id="i-sign" viewBox="0 0 20 20"><path d="M3 13.5c2.5 0 3.5-7 5.5-7s-.5 7 1.5 7 2-2.5 3-2.5 1.5 1.5 3.5 1.5M3 16.5h14"/></symbol>
+        <symbol id="i-mask" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M6 8h3M6 12h8"/><path d="M11 7.25h3.5v1.5H11z" fill="currentColor"/></symbol>
+        <symbol id="i-compress" viewBox="0 0 20 20"><path d="M4 4l4 4M8 4.5V8H4.5M16 16l-4-4M12 15.5V12h3.5M16 4l-4 4M12 4.5V8h3.5M4 16l4-4M8 15.5V12H4.5"/></symbol>
+        <symbol id="i-ocr" viewBox="0 0 20 20"><path d="M3.5 7V4.5a1 1 0 0 1 1-1H7M13 3.5h2.5a1 1 0 0 1 1 1V7M16.5 13v2.5a1 1 0 0 1-1 1H13M7 16.5H4.5a1 1 0 0 1-1-1V13M7 8h6M7 10.5h6M7 13h4"/></symbol>
+        <symbol id="i-convert" viewBox="0 0 20 20"><path d="M4 7h11l-3-3M16 13H5l3 3"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 20 20"><path d="M12.5 4.5l3 3L8 15H5v-3z"/><path d="M11 6l3 3"/></symbol>
+        <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 9v4.5M10 6.5v.01"/></symbol>
+        <symbol id="i-flow" viewBox="0 0 20 20"><rect x="3" y="3.5" width="5" height="5" rx="1"/><rect x="12" y="11.5" width="5" height="5" rx="1"/><path d="M8 6h3.5a2 2 0 0 1 2 2v3.5"/></symbol>
+        <symbol id="i-download" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+    </defs>
+</svg>
+
+<header class="top">
+    <div class="wrap">
+        <a href="/" aria-label="Arkivon PDF Editor, home"><img src="/assets/arkivon-logo.svg" alt="Arkivon PDF Editor" width="102" height="28"></a>
+        <nav aria-label="Main navigation">
+            <a href="#tools">Tools</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#license">License</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact us</a>
+            <div class="lang" aria-label="Language"><a href="/" aria-current="true">EN</a><a href="/id/" hreflang="id" lang="id" aria-label="Bahasa Indonesia">ID</a></div>
+            <a class="btn js-download" href="/updates/win/Arkivon-PDF-Editor-Setup-2.9.2-arkivon.2.exe">Download</a>
+            <details class="menu">
+                <summary aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></summary>
+                <div class="menu-panel">
+                    <a href="#tools">Tools</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#license">License</a>
+                    <a href="#faq">Questions</a>
+                    <a href="#contact">Contact us</a>
+                    <div class="lang" aria-label="Language"><a href="/" aria-current="true">EN</a><a href="/id/" hreflang="id" lang="id" aria-label="Bahasa Indonesia">ID</a></div>
+                </div>
+            </details>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="wrap">
+            <h1>Every office PDF tool, running entirely on your computer</h1>
+            <p class="lead">Merge, compress, sign, OCR and mask client IDs such as NIK and NPWP before a file is shared. Arkivon PDF Editor for Windows works without an account and never uploads a document.</p>
+            <div class="actions">
+                <a class="btn js-download" href="/updates/win/Arkivon-PDF-Editor-Setup-2.9.2-arkivon.2.exe"><svg class="ic"><use href="#i-download"/></svg>Download for Windows</a>
+                <a class="btn btn-quiet" href="#tools">See all tools</a>
+            </div>
+            <p class="meta"><span>Windows 10 and 11, 64-bit</span><span>Latest version <span class="plate js-version">2.9.2-arkivon.2</span></span></p>
+
+            <div class="stage">
+                <div class="window">
+                    <div class="titlebar" aria-hidden="true">
+                        <span>Arkivon PDF Editor</span>
+                        <svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg>
+                        <svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></svg>
+                        <svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg>
+                    </div>
+                    <div class="screen">
+                        <img src="/assets/app-tools.png" width="1440" height="900" alt="The Arkivon PDF Editor window with the tool list on the left: PDF Text Editor, Merge, Compare, Compress, Convert, OCR, Mask Data, plus signing and document security tools">
+                        <div class="pick" aria-hidden="true"></div>
+                        <div class="doc" role="img" aria-label="A sample Indonesian tax invoice in Mask Data: the invoice number, company name, NPWP, buyer name and NIK are found and covered with black boxes">
+                            <div class="page" aria-hidden="true">
+                                <div class="scan"></div>
+                                <div class="page-head"><b>Faktur Pajak</b><span>No. seri <span class="m" style="--i:0">010.000-26.00004812</span></span></div>
+                                <p class="party">Pengusaha Kena Pajak</p>
+                                <div class="field"><span>Nama</span><span><span class="m" style="--i:1">PT Sinar Abadi Logistik</span></span></div>
+                                <div class="field"><span>NPWP</span><span><span class="m" style="--i:2">01.234.567.8-012.000</span></span></div>
+                                <div class="field"><span>Alamat</span><span>Jl. Gatot Subroto Kav. 21, Jakarta Selatan</span></div>
+                                <p class="party">Pembeli</p>
+                                <div class="field"><span>Nama</span><span>Ibu <span class="m" style="--i:3">Ratna Wulandari</span></span></div>
+                                <div class="field"><span>NIK</span><span><span class="m" style="--i:4">3175 0412 8803 0001</span></span></div>
+                                <div class="field"><span>Alamat</span><span>Jl. Kemang Raya No. 8, Jakarta Selatan</span></div>
+                                <div class="lines">
+                                    <div class="line"><span>Jasa konsultasi pajak, Oktober 2026</span><span>Rp 12.500.000</span></div>
+                                    <div class="line"><span>Penyusunan SPT Masa PPN</span><span>Rp 3.750.000</span></div>
+                                    <div class="line"><span>PPN 12%</span><span>Rp 1.950.000</span></div>
+                                    <div class="line"><span>Jumlah</span><span>Rp 18.200.000</span></div>
+                                </div>
+                                <p class="result"><span class="plate">Mask Data</span>5 values masked, all other text stays selectable</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mask-data">
+        <div class="wrap pair">
+            <div>
+                <div class="intro">
+                    <h2>Mask client data before a PDF goes out</h2>
+                    <p class="lead">Mask Data finds NIK, NPWP, NITKU, tax invoice numbers, NOP PBB, NTPN, bank account numbers, email addresses, phone numbers, company names and personal names, then removes them from the file.</p>
+                </div>
+                <ul class="facts">
+                    <li><span><b>Review first, then mask.</b> The scan lists every finding by page, and you can untick anything that may stay visible.</span></li>
+                    <li><span><b>Removed, not covered.</b> The original characters are gone from the PDF content, and from metadata, bookmarks, attachments, comments, form fields and tags.</span></li>
+                    <li><span><b>NIK is validated.</b> Province codes and birth dates are checked, so other 16-digit numbers stay untouched.</span></li>
+                    <li><span><b>Scanned files too.</b> A ready-made template runs OCR first and then Mask Data, so numbers inside images disappear as well.</span></li>
+                </ul>
+            </div>
+
+            <!-- Working demo: the checkboxes and the style switch drive the preview through CSS :has(), no script -->
+            <form class="sp" aria-labelledby="sp-title" onsubmit="return false">
+                <div class="sp-head">
+                    <h3 id="sp-title">Scan results</h3>
+                    <span class="plate">7 findings, 2 pages</span>
+                </div>
+                <fieldset class="seg">
+                    <legend>Mask style</legend>
+                    <div class="seg-opts">
+                        <input type="radio" name="style" id="g-box" checked><label for="g-box">Black box</label>
+                        <input type="radio" name="style" id="g-label"><label for="g-label">Label</label>
+                        <input type="radio" name="style" id="g-part"><label for="g-part">Partial</label>
+                    </div>
+                </fieldset>
+                <div class="hits">
+                    <p class="hp">Page 1</p>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">NPWP</span><span class="val" data-label="[NPWP-1]" data-part="01.2••••••••.000">01.234.567.8-012.000</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">NIK</span><span class="val" data-label="[NIK-1]" data-part="3175 •••• •••• 0001">3175 0412 8803 0001</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">Company</span><span class="val" data-label="[COMPANY-1]" data-part="PT S••••••••••••••tik">PT Sinar Abadi Logistik</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">Name</span><span class="val" data-label="[NAME-1]" data-part="Rat•••••••••ari">Ratna Wulandari</span></label>
+                    <p class="hp">Page 2</p>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">NPWP</span><span class="val" data-label="[NPWP-1]" data-part="01.2••••••••.000">01.234.567.8-012.000</span></label>
+                    <label class="hit"><input type="checkbox" checked><span class="kind">Email</span><span class="val" data-label="[EMAIL-1]" data-part="rat•••••••••••••co.id">ratna.w@sinarabadi.co.id</span></label>
+                    <label class="hit"><input type="checkbox"><span class="kind">Company</span><span class="val" data-label="[COMPANY-2]" data-part="CV M•••••••••••••••tara">CV Mitra Pajak Nusantara</span></label>
+                </div>
+                <p class="sp-sum">To be masked:<span class="sp-count"></span>values. Identical values get the same label.</p>
+            </form>
+        </div>
+    </section>
+
+    <section id="compression" class="tint">
+        <div class="wrap">
+            <div class="pair">
+                <div class="intro">
+                    <h2>Shrink files for upload without blurring the text</h2>
+                    <p class="lead">Pick a compression level from 1 to 9. Arkivon slims the file without lowering image resolution, and only keeps the result when it is genuinely smaller. Every page stays intact.</p>
+                </div>
+                <div class="shrink">
+                    <div class="bench">
+                        <h3>Scanned document, 286 pages</h3>
+                        <div class="bars num">
+                            <div class="bar"><div class="track"><i style="--r:1"></i></div><span>Original <b>31.04 MB</b></span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.343"></i></div><span>Level 5 <b>10.65 MB</b>, 66% smaller</span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.281"></i></div><span>Level 9 <b>8.72 MB</b>, 72% smaller</span></div>
+                        </div>
+                    </div>
+                    <div class="bench">
+                        <h3>Vector tax return (SPT), 206 pages</h3>
+                        <div class="bars num">
+                            <div class="bar"><div class="track"><i style="--r:1"></i></div><span>Original <b>46.90 MB</b></span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.448"></i></div><span>Level 5 <b>21.01 MB</b>, 55% smaller</span></div>
+                            <div class="bar after"><div class="track"><i style="--r:.396"></i></div><span>Level 9 <b>18.55 MB</b>, 60% smaller</span></div>
+                        </div>
+                    </div>
+                    <div class="bench"><p>Tested by the Arkivon team on two real files. Results for other files may differ.</p></div>
+                </div>
+            </div>
+
+            <div class="engine">
+                <figure class="pipe" aria-label="How compression works: the file is analysed, images are recompressed at their original resolution, unused layers are dropped, and the result is kept only if it is smaller. In this example 31.04 MB becomes 10.65 MB and all 286 pages are kept." data-dec="." data-steps="Analysing|Recompressing images|Dropping unused layers|Comparing sizes|66% smaller, 286 pages kept">
+                    <div class="pipe-head" aria-hidden="true">
+                        <div class="pipe-file"><svg class="ic"><use href="#i-pages"/></svg><div><b>Scanned document</b><small>286 pages</small></div></div>
+                        <div class="pipe-size"><b class="js-size">10.65 MB</b><span class="plate pipe-status js-status">66% smaller, 286 pages kept</span></div>
+                    </div>
+                    <div class="pipe-track" aria-hidden="true"><span class="pipe-dot"></span></div>
+                    <ol class="pipe-steps">
+                        <li><span class="n">01</span><b>Analyse</b><small>Maps every image and layer in the file</small></li>
+                        <li><span class="n">02</span><b>Recompress images</b><small>Re-encoded at their original resolution</small></li>
+                        <li><span class="n">03</span><b>Drop unused layers</b><small>Removes data no page displays</small></li>
+                        <li><span class="n">04</span><b>Keep if smaller</b><small>Otherwise your original stays as is</small></li>
+                    </ol>
+                </figure>
+
+                <figure class="levels">
+                    <h3>Compression level <span class="plate">1-9</span></h3>
+                    <div class="lv" aria-hidden="true">
+                        <div class="lv-bars"><i style="--l:1"></i><i style="--l:2"></i><i style="--l:3"></i><i style="--l:4"></i><i style="--l:5"></i><i style="--l:6"></i><i style="--l:7"></i><i style="--l:8"></i><i style="--l:9"></i></div>
+                        <span class="lv-doc"></span>
+                    </div>
+                    <div class="lv-scale" aria-hidden="true"><span>1</span><span>5</span><span>9</span></div>
+                    <figcaption>Level 1 is the lightest touch, level 9 gives the smallest file. The page count never changes.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="privacy">
+        <div class="wrap">
+            <div class="intro">
+                <h2>Your documents never leave your computer</h2>
+                <p class="lead">Every page is processed right on your computer. The internet is only used to check your license and look for updates, never for documents.</p>
+            </div>
+
+            <figure class="net" aria-label="Connection diagram: documents and all PDF processing stay on your computer. Only the license and update checks reach the Arkivon server, and they carry no documents.">
+                <div class="node">
+                    <p class="node-title">Your computer</p>
+                    <div class="lane" aria-hidden="true"><span class="lane-end">Disk</span><span class="lane-track"><b class="pkt file"></b></span><span class="lane-end">Arkivon</span></div>
+                    <ul>
+                        <li><span>Arkivon PDF Editor</span><span class="st go">License and updates</span></li>
+                        <li><span>PDF processing</span><span class="st no">Fully offline</span></li>
+                        <li><span>OCR</span><span class="st no">Fully offline</span></li>
+                        <li><span>Your documents</span><span class="st stay">Stay on this computer</span></li>
+                    </ul>
+                </div>
+                <div class="wire" aria-hidden="true">
+                    <div class="wire-line"><i class="rail"></i><span class="gate"><svg class="ic"><use href="#i-lock"/></svg><b class="gate-x"></b></span><b class="pkt file"></b><b class="pkt key"></b></div>
+                    <ul class="wire-legend">
+                        <li class="lg-file"><b class="chip file"></b><span>Documents stop at the lock</span></li>
+                        <li class="lg-key"><b class="chip key"></b><span>Only the encrypted license check gets through</span></li>
+                    </ul>
+                </div>
+                <div class="node">
+                    <p class="node-title">Arkivon server</p>
+                    <ul>
+                        <li class="ping"><span>License check</span><span class="st ok">Valid</span></li>
+                        <li><span>Update check</span></li>
+                    </ul>
+                </div>
+            </figure>
+
+            <div class="layers-wrap">
+                <svg class="rings" viewBox="0 0 400 400" role="img" aria-labelledby="rings-title">
+                    <title id="rings-title">Four layers of protection around your document</title>
+                    <circle class="core" cx="200" cy="200" r="60"/>
+                    <circle class="ring" cx="200" cy="200" r="60"/>
+                    <circle class="ring d spin" style="--s:48s" cx="200" cy="200" r="100"/>
+                    <circle class="ring" cx="200" cy="200" r="140"/>
+                    <circle class="ring d spin rev" style="--s:80s" cx="200" cy="200" r="180"/>
+                    <circle class="pulse" cx="200" cy="200" r="200"/>
+                    <g class="orbit spin" style="--s:14s"><circle cx="200" cy="100" r="5"/></g>
+                    <g class="orbit spin rev" style="--s:24s"><circle cx="200" cy="60" r="4"/><circle cx="200" cy="340" r="4"/></g>
+                    <g class="orbit spin" style="--s:36s"><circle cx="20" cy="200" r="5"/></g>
+                    <rect class="paper" x="181" y="174" width="38" height="50" rx="3"/>
+                    <path class="ink" d="M189 186h22M189 194h22M189 202h14"/>
+                    <rect class="lock" x="207" y="211" width="18" height="14" rx="2"/>
+                    <path d="M210.5 211v-3.5a5.5 5.5 0 0 1 11 0v3.5" fill="none" stroke="#1b3558" stroke-width="2"/>
+                    <g class="badge"><circle cx="242.4" cy="157.6" r="11"/><text x="242.4" y="157.6">1</text></g>
+                    <g class="badge"><circle cx="270.7" cy="129.3" r="11"/><text x="270.7" y="129.3">2</text></g>
+                    <g class="badge"><circle cx="299" cy="101" r="11"/><text x="299" y="101">3</text></g>
+                    <g class="badge"><circle cx="327.3" cy="72.7" r="11"/><text x="327.3" y="72.7">4</text></g>
+                </svg>
+                <div>
+                    <ol class="layers">
+                        <li><div><b>Your document</b><p>Opened, edited and saved on your own disk.</p></div></li>
+                        <li><div><b>A local engine</b><p>Every tool, OCR included, runs inside this computer.</p></div></li>
+                        <li><div><b>Closed to the network</b><p>Other devices on your office network cannot reach Arkivon or the files you are working on.</p></div></li>
+                        <li><div><b>No tracking</b><p>No analytics and no usage data. Only an encrypted license check goes out.</p></div></li>
+                    </ol>
+                    <p class="layers-note">Every release is tested to make sure all tools work and documents stay where they are.</p>
+                </div>
+            </div>
+
+            <div class="ledger">
+                <div>
+                    <h3>Sent during a license check</h3>
+                    <ul>
+                        <li>License key</li>
+                        <li>Anonymous device code</li>
+                        <li>Computer name</li>
+                        <li>Windows and app version</li>
+                    </ul>
+                </div>
+                <div class="never">
+                    <h3>Never sent</h3>
+                    <ul>
+                        <li>Your PDF files</li>
+                        <li>Document contents and file names</li>
+                        <li>OCR results and data masked by Mask Data</li>
+                        <li>Usage data or analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="tint">
+        <div class="wrap">
+            <div class="intro">
+                <h2>One app for all your office PDF work</h2>
+                <p class="lead">Grouped exactly as in the app, with an English and Indonesian interface.</p>
+            </div>
+            <dl class="index">
+                <div><svg class="ic"><use href="#i-pages"/></svg><dt>Pages</dt><dd>Merge, split (by page, size, count, chapter or automatically), rotate, crop, reorder, remove pages and blank pages, extract pages, page numbers, size and scale, multi-page layout, booklet, PDF Multi Tool</dd></div>
+                <div><svg class="ic"><use href="#i-lock"/></svg><dt>Security</dt><dd>Add and remove passwords, change permissions, watermark, stamp, manual and automatic redaction, sanitize, flatten, unlock PDF forms</dd></div>
+                <div><svg class="ic"><use href="#i-sign"/></svg><dt>Signing</dt><dd>Draw or type a signature, sign with a certificate, remove certificate signatures, validate signatures</dd></div>
+                <div><svg class="ic"><use href="#i-mask"/></svg><dt>Mask Data</dt><dd>NIK, NPWP, NITKU, tax invoice numbers, NOP PBB, NTPN, client, company and personal names. <a href="#mask-data">Learn more</a></dd></div>
+                <div><svg class="ic"><use href="#i-compress"/></svg><dt>Compression</dt><dd>Levels 1 to 9 with Arkivon's own compression engine. <a href="#compression">See the test results</a></dd></div>
+                <div><svg class="ic"><use href="#i-ocr"/></svg><dt>OCR</dt><dd>Turn scanned PDFs into searchable, copyable text in English and Indonesian, with nothing extra to install.</dd></div>
+                <div><svg class="ic"><use href="#i-convert"/></svg><dt>Convert</dt><dd>PDF to and from images, JSON and CBZ. PDF to text, CSV and video.</dd></div>
+                <div><svg class="ic"><use href="#i-edit"/></svg><dt>Editing</dt><dd>Text editor (preview), add text and images, annotate, fill forms, remove annotations and images, color and contrast, overlay PDFs, attachments</dd></div>
+                <div><svg class="ic"><use href="#i-info"/></svg><dt>Information</dt><dd>Compare two PDFs, full PDF details, edit metadata, edit the table of contents, extract images</dd></div>
+                <div><svg class="ic"><use href="#i-flow"/></svg><dt>Automation</dt><dd>Chain several tools into one template, rename files automatically from their contents</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section id="license">
+        <div class="wrap">
+            <div class="intro">
+                <h2>One subscription license, activated per computer</h2>
+            </div>
+            <div class="terms">
+                <div><h3>Activate in Settings</h3><p>Enter your key under Settings, License. Without an active license you can still open and read PDFs, but every tool is locked.</p></div>
+                <div><h3>Offline for up to 14 days</h3><p>After the last check, the app keeps working without internet for up to 14 days, then needs to connect once.</p></div>
+                <div><h3>Move to another computer</h3><p>Releasing this computer frees the license for use on another one.</p></div>
+            </div>
+            <div class="ask">
+                <p>Need licenses for a whole team? Tell us how many computers and we will send a quote.</p>
+                <a class="btn btn-quiet" href="#contact">Ask for a quote</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="tint">
+        <div class="wrap pair">
+            <div class="intro">
+                <h2>Frequently asked questions</h2>
+                <p class="lead">What people ask most before installing Arkivon.</p>
+            </div>
+            <div class="faq">
+                <details>
+                    <summary>Are my documents sent to a server?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>No. Arkivon only checks your license key, an anonymous device code, the computer name, and the Windows and app versions. PDF files, their contents and file names are never sent.</p>
+                </details>
+                <details>
+                    <summary>Windows shows a warning during installation?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Windows SmartScreen can show a warning for recently released apps. Choose More info, then Run anyway.</p>
+                </details>
+                <details>
+                    <summary>Do I need to install anything else?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>No. Everything Arkivon needs is included in the installer.</p>
+                </details>
+                <details>
+                    <summary>Can I use it without internet?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Yes. After the last license check, the app keeps working offline for up to 14 days, then needs to connect once.</p>
+                </details>
+                <details>
+                    <summary>How do I move my license to another computer?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Open Settings, License, and release this computer. The same key can then be activated on the new computer.</p>
+                </details>
+                <details>
+                    <summary>What happens when my license ends?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>You can still open and read PDFs, but every tool is locked until the license is active again.</p>
+                </details>
+                <details>
+                    <summary>How are updates installed?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Updates download in the background and install when you close the app, or right away with Restart now. Running a newer installer works too.</p>
+                </details>
+                <details>
+                    <summary>How do I uninstall the app?<svg class="ic"><use href="#i-plus"/></svg></summary>
+                    <p>Go to Windows Settings, Apps, Arkivon PDF Editor, Uninstall. Your personal settings are kept, ready for you if you reinstall Arkivon.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="wrap pair">
+            <div>
+                <div class="intro">
+                    <h2>Talk to the Arkivon team</h2>
+                    <p class="lead">Questions about team licenses, pricing, or how Arkivon fits the way your office works? Send a message and we will reply by email or phone.</p>
+                </div>
+                <ul class="facts">
+                    <li><span><b>Licenses for teams.</b> Tell us how many computers need Arkivon and we will put together a quote.</span></li>
+                    <li><span><b>Product questions.</b> From Mask Data to compression, ask anything before you install.</span></li>
+                    <li><span><b>Read by people.</b> Every message goes straight to the Arkivon team.</span></li>
+                </ul>
+            </div>
+
+            <form class="cf" novalidate aria-labelledby="cf-title"
+                  data-sending="Sending..."
+                  data-sent="Thank you. Your message has arrived and we will get back to you soon."
+                  data-invalid="Please check the highlighted fields."
+                  data-limited="Too many messages in a short time. Please try again in a minute."
+                  data-failed="The message could not be sent. Check your connection and try again."
+                  data-check-busy="Checking that you are not a robot..."
+                  data-check-done="Verified. No third-party service involved."
+                  data-check-failed="The anti-spam check did not finish. Reload the page and try again.">
+                <h3 id="cf-title">Send us a message</h3>
+                <div class="cf-row">
+                    <div><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required maxlength="120"></div>
+                    <div><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="190" pattern="[^@\s]+@[^@\s]+\.[^@\s]+"></div>
+                </div>
+                <div><label for="cf-phone">Phone number <small>(optional)</small></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="50" pattern="\+?[0-9][0-9 \(\)\.\-]{5,}"></div>
+                <div><label for="cf-message">Message</label><textarea id="cf-message" name="message" required minlength="10" maxlength="5000"></textarea></div>
+                <div class="trap" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+                <p class="cf-check" data-state="idle"><span class="cf-check-box" aria-hidden="true"></span><span class="cf-check-text">Anti-spam check, runs by itself when you start typing</span></p>
+                <div class="cf-foot">
+                    <button class="btn" type="submit">Send message</button>
+                    <p class="cf-status" role="status" aria-live="polite"></p>
+                </div>
+                <p class="cf-note">We only use these details to reply to you.</p>
+            </form>
+        </div>
+    </section>
+
+    <section id="download">
+        <div class="wrap">
+            <div class="install">
+                <div>
+                    <h2>Download Arkivon PDF Editor</h2>
+                    <p>One installer, ready to go. Updates download automatically in the background and install when you close the app.</p>
+                    <div class="actions">
+                        <a class="btn js-download" href="/updates/win/Arkivon-PDF-Editor-Setup-2.9.2-arkivon.2.exe"><svg class="ic"><use href="#i-download"/></svg>Download for Windows</a>
+                    </div>
+                    <p class="meta">Version <span class="plate js-version">2.9.2-arkivon.2</span></p>
+                </div>
+                <div>
+                    <dl class="reqs">
+                        <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+                        <div><dt>Installer size</dt><dd>About 300 MB</dd></div>
+                        <div><dt>Disk space</dt><dd>About 700 MB once installed</dd></div>
+                        <div><dt>Permissions</dt><dd>Administrator, during installation only</dd></div>
+                    </dl>
+                    <small>If Windows SmartScreen shows a warning, choose More info, then Run anyway.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap foot">
+        <div>
+            <img src="/assets/arkivon-logo.svg" alt="Arkivon PDF Editor" width="102" height="28">
+            <p>A PDF editor for Windows that runs entirely on your computer.</p>
+        </div>
+        <nav aria-label="Product">
+            <p>Product</p>
+            <a href="#mask-data">Mask Data</a>
+            <a href="#compression">Compression</a>
+            <a href="#tools">All tools</a>
+        </nav>
+        <nav aria-label="Help">
+            <p>Help</p>
+            <a href="#license">License</a>
+            <a href="#faq">Questions</a>
+            <a href="#contact">Contact us</a>
+            <a href="#download">Download</a>
+        </nav>
+    </div>
+    <div class="wrap legal">
+        <p>&copy; 2026 Arkivon. Arkivon PDF Editor is built on Stirling-PDF (MIT license) and is not affiliated with Stirling PDF Inc. The Plus Jakarta Sans and IBM Plex Mono fonts are used under the <a href="/assets/fonts/OFL-PlusJakartaSans.txt">SIL Open Font License</a>.</p>
+    </div>
+</footer>
+
+<script src="/assets/landing.js"></script>
+</body>
+</html>
