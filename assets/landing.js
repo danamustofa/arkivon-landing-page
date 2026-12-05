@@ -13,7 +13,8 @@ fetch('/updates/win/latest.yml', { cache: 'no-cache' })
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Compression pipeline: one 8s loop driven from here, so the moving file, the active stage
-// and the size readout always agree. Reduced motion shows the finished state only.
+// and the size readout always agree. The last and first moments of the loop fade the progress
+// out and in (--f), so a new run never snaps back. Reduced motion shows the finished state only.
 const pipe = document.querySelector('.pipe');
 const runPipe = pipe ? (() => {
     const steps = pipe.querySelectorAll('.pipe-steps li');
@@ -37,22 +38,54 @@ const runPipe = pipe ? (() => {
             last = step;
         }
     };
-    const frame = now => { draw(((now - t0) % PERIOD) / PERIOD); raf = requestAnimationFrame(frame); };
+    const frame = now => {
+        const t = ((now - t0) % PERIOD) / PERIOD;
+        draw(t);
+        pipe.style.setProperty('--f', Math.min(t / 0.04, (1 - t) / 0.05, 1).toFixed(3));
+        raf = requestAnimationFrame(frame);
+    };
 
     draw(1);
     return on => {
         cancelAnimationFrame(raf);
-        if (on && !reduce.matches) { t0 = performance.now(); last = -1; raf = requestAnimationFrame(frame); }
-        else draw(1);
+        if (on && !reduce.matches) { t0 = performance.now() - PERIOD * 0.95; last = -1; raf = requestAnimationFrame(frame); } // enter through the fade, not a jump
+        else { draw(1); pipe.style.removeProperty('--f'); }
     };
 })() : () => {};
 
-// Bars, the network wire and the pipeline loop while on screen and start over each time they come back into view.
-const seen = document.querySelectorAll('.shrink, .net, .pipe');
+// Level meter: steps up one level at a time, holds on level 9, then resets and starts over.
+const levels = document.querySelector('.levels');
+const runLevels = levels ? (() => {
+    const bars = levels.querySelectorAll('.lv-bars i');
+    let timer = 0;
+    const set = n => {
+        levels.style.setProperty('--lv', n);
+        levels.classList.toggle('reset', n === 0);
+        bars.forEach((b, i) => b.classList.toggle('on', i < n));
+    };
+    const tick = n => {
+        set(n);
+        timer = setTimeout(tick, n === 0 ? 700 : n === 9 ? 2000 : 280, n === 9 ? 0 : n + 1);
+    };
+    set(9);
+    return on => {
+        clearTimeout(timer);
+        if (on && !reduce.matches) tick(0); else set(9);
+    };
+})() : () => {};
+
+// The network wire, the pipeline and the level meter loop while on screen and start over each time they come back into view.
+// The benchmark bars play once, the first time they are seen.
+const seen = document.querySelectorAll('.shrink, .net, .pipe, .levels');
 if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.target.matches('.shrink')) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            return;
+        }
         e.target.classList.toggle('in', e.isIntersecting);
         if (e.target === pipe) runPipe(e.isIntersecting);
+        if (e.target === levels) runLevels(e.isIntersecting);
     }), { threshold: 0.3 });
     seen.forEach(el => io.observe(el));
 } else {

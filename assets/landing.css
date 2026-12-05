@@ -252,16 +252,13 @@ section + section { border-top: var(--hair); }
 .track i { display: block; height: 100%; border-radius: 6px; background: var(--slate-300); transform-origin: left center; transform: scaleX(var(--r)); }
 .bar.after .track i { background: var(--navy-600); }
 .bar b { font-weight: 600; color: var(--navy-600); }
-html.js .shrink:not(.in) .bar.after .track i { transform: scaleX(1); }
-/* Loops while on screen: shrink to the result, hold, grow back to the original size, repeat */
+/* Plays once, the first time the benchmarks come into view: each result bar starts at the original's length and settles at its real size */
 @media (prefers-reduced-motion: no-preference) {
-    .shrink.in .bar.after .track i { animation: shrink 6s var(--ease) infinite both; }
-    .shrink.in .bar.after + .bar.after .track i { animation-delay: 120ms; }
-}
-@keyframes shrink {
-    0%, 4% { transform: scaleX(1); }
-    24%, 80% { transform: scaleX(var(--r)); }
-    96%, 100% { transform: scaleX(1); }
+    html.js .shrink:not(.in) .bar.after .track i { transform: scaleX(1); }
+    .shrink.in .bar.after .track i { transition: transform 1100ms var(--ease) 150ms; }
+    .shrink.in .bar.after + .bar.after .track i { transition-delay: 250ms; }
+    .shrink.in .bench + .bench .bar.after .track i { transition-delay: 350ms; }
+    .shrink.in .bench + .bench .bar.after + .bar.after .track i { transition-delay: 450ms; }
 }
 
 /* Compression pipeline: the file travels through four stages while its size drops; landing.js drives --t and the readouts */
@@ -279,8 +276,11 @@ html.js .shrink:not(.in) .bar.after .track i { transform: scaleX(1); }
 .pipe-status { transition: background-color 240ms var(--ease), color 240ms var(--ease), box-shadow 240ms var(--ease); }
 .pipe.done .pipe-status { background: #e8f5ee; color: #155c39; box-shadow: inset 0 0 0 1px #bfe3cd; }
 .pipe-track { position: relative; height: 2px; margin: 28px 7px 0; border-radius: 1px; background: var(--slate-200); }
-.pipe-track::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--t, 1) * 100%); border-radius: 1px; background: var(--blue-600); }
-.pipe-dot { position: absolute; top: 50%; left: calc(var(--t, 1) * 100%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--blue-600), 0 0 0 8px rgb(50 116 166 / 0.15); }
+.pipe-track::before { content: ''; position: absolute; inset: 0; border-radius: 1px; background: var(--blue-600); transform-origin: left center; transform: scaleX(var(--t, 1)); }
+/* The track is the .pipe container's content width minus its 7px side margins */
+.pipe-dot { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--blue-600), var(--shadow-xs); transform: translateX(calc(var(--t, 1) * (100cqw - 14px))); }
+/* Between runs the progress and the readout fade out and back in, so a new run starts cleanly instead of snapping back */
+.pipe-track::before, .pipe-dot, .pipe-size { opacity: var(--f, 1); }
 .pipe-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
 .pipe-steps li { padding: 12px; border-radius: var(--radius-md); background: var(--slate-50); box-shadow: inset 0 0 0 1px var(--slate-100); transition: background-color 240ms var(--ease), box-shadow 240ms var(--ease); }
 .pipe-steps .n { display: block; margin-bottom: 6px; font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--slate-600); }
@@ -290,22 +290,20 @@ html.js .shrink:not(.in) .bar.after .track i { transform: scaleX(1); }
 .pipe-steps li.done .n, .pipe-steps li.on .n { color: var(--blue-600); }
 @container (max-width: 560px) { .pipe-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Level meter: bars fill from 1 to 9 while the page beside them shrinks, then empty again */
+/* Level meter: landing.js steps --lv from 1 to 9; the bars fill up to that level and the page shrinks with them, then both reset together */
 .levels { display: grid; align-content: start; gap: 16px; }
 .levels h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .lv { display: grid; grid-template-columns: 1fr 56px; align-items: end; gap: 20px; height: 120px; }
 .lv-bars { display: grid; grid-template-columns: repeat(9, 1fr); align-items: end; gap: 5px; height: 100%; }
-.lv-bars i { display: block; height: calc(20% + var(--l) * 9%); border-radius: 3px 3px 1px 1px; background: var(--navy-600); }
-.lv-doc { position: relative; justify-self: center; width: 44px; height: 56px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1.5px var(--navy-600); transform-origin: center bottom; transform: scale(0.45); }
-.lv-doc::before { content: ''; position: absolute; inset: 10px 8px 14px; background: repeating-linear-gradient(to bottom, var(--navy-200) 0 2px, transparent 2px 7px); }
+.lv-bars i { display: block; height: calc(20% + var(--l) * 9%); border-radius: 3px 3px 1px 1px; background: var(--navy-600); transition: background-color 200ms var(--ease); }
+html.js .lv-bars i:not(.on) { background: var(--slate-200); }
+.lv-doc { justify-self: center; width: 44px; height: 56px; overflow: visible; }
+.lv-doc g { transform-box: view-box; transform-origin: 50% 100%; transform: scale(calc(1 - var(--lv, 9) * 0.05)); transition: transform 360ms var(--ease); }
+.lv-doc rect { fill: #fff; stroke: var(--navy-600); stroke-width: 1.5; }
+.lv-doc path { stroke: var(--navy-200); stroke-width: 2; }
 .lv-scale { display: flex; justify-content: space-between; margin-right: 76px; font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--slate-600); }
 .levels figcaption { font-size: 14px; color: var(--slate-600); }
-@media (prefers-reduced-motion: no-preference) {
-    .lv-bars i { animation: lv 5s linear calc(var(--l) * 200ms) infinite both; }
-    .lv-doc { animation: lv-doc 5s var(--ease) 200ms infinite both; }
-}
-@keyframes lv { 0%, 4% { background: var(--slate-200); } 7%, 66% { background: var(--navy-600); } 70%, 100% { background: var(--slate-200); } }
-@keyframes lv-doc { 0%, 4% { transform: scale(1); } 40%, 76% { transform: scale(0.45); } 96%, 100% { transform: scale(1); } }
+.levels.reset .lv-bars i, .levels.reset .lv-doc g { transition-duration: 500ms; }
 
 /* Privacy: one line out of the computer, with a lock on it. A document heads out and bounces off the lock;
  * then the licence key passes through, reaches the server and comes back. One 6s loop, while on screen. */
