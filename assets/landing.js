@@ -53,24 +53,30 @@ const runPipe = pipe ? (() => {
     };
 })() : () => {};
 
-// Level meter: steps up one level at a time, holds on level 9, then resets and starts over.
+// Level meter: steps up one level at a time, holds on level 9, then eases back to level 1 and starts over.
+// The band names (1-3, 4-6, 7-9) come from the page's language via data-names.
 const levels = document.querySelector('.levels');
 const runLevels = levels ? (() => {
-    const bars = levels.querySelectorAll('.lv-bars i');
+    const segs = levels.querySelectorAll('.lv-seg i'), bands = levels.querySelectorAll('.lv-groups span');
+    const num = levels.querySelector('.js-lv'), name = levels.querySelector('.js-lv-name'), names = levels.dataset.names.split('|');
     let timer = 0;
     const set = n => {
+        const band = Math.ceil(n / 3) - 1;
         levels.style.setProperty('--lv', n);
-        levels.classList.toggle('reset', n === 0);
-        bars.forEach((b, i) => b.classList.toggle('on', i < n));
+        levels.classList.toggle('reset', n === 1);
+        segs.forEach((s, i) => { s.classList.toggle('on', i < n); s.classList.toggle('now', i === n - 1); });
+        bands.forEach((b, i) => b.classList.toggle('on', i === band));
+        num.textContent = n;
+        name.textContent = names[band];
     };
     const tick = n => {
         set(n);
-        timer = setTimeout(tick, n === 0 ? 700 : n === 9 ? 2000 : 280, n === 9 ? 0 : n + 1);
+        timer = setTimeout(tick, n === 9 ? 2200 : n === 1 ? 900 : 420, n === 9 ? 1 : n + 1);
     };
     set(9);
     return on => {
         clearTimeout(timer);
-        if (on && !reduce.matches) tick(0); else set(9);
+        if (on && !reduce.matches) tick(1); else set(9);
     };
 })() : () => {};
 

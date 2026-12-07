@@ -118,22 +118,43 @@ a:hover { color: var(--navy-600); }
 .pick { position: absolute; left: 73.28%; top: 44.75%; width: 25.47%; height: 4%; border-radius: var(--radius-md); background: rgb(50 116 166 / 0.12); }
 .doc { position: absolute; left: 7.24%; top: 16.25%; width: 58.02%; bottom: 0; font-size: 1.12cqw; }
 
-.page {
-    position: relative; height: 100%; overflow: hidden; padding: 3.2em 3.6em; background: #fff; color: #2b2f36;
-    line-height: 1.5; font-variant-numeric: tabular-nums;
+.page { position: relative; height: 100%; overflow: hidden; background: #fff; }
+
+/* The invoice follows the layout of a Coretax e-Faktur PDF: one ruled box, Arial, black on white. All data on it is made up. */
+.fp { padding: 5.2em 3.6em 3em; font: 400 0.72em/1.36 Arial, 'Helvetica Neue', Helvetica, sans-serif; color: #111; }
+.fp-box { border: 1px solid #222; }
+.fp-box > * + * { border-top: 1px solid #222; }
+.fp-box > p, .fp-head { padding: 0.5em 0.8em; }
+.fp-head b { display: block; margin: 0.15em 0 0.5em; text-align: center; font-size: 1.7em; font-weight: 700; }
+.fp-head p { margin-left: 52%; }
+.fp-items { width: 100%; border-collapse: collapse; }
+.fp-items th, .fp-items td { padding: 0.4em 0.6em; border: 1px solid #222; vertical-align: middle; }
+.fp-items tr > :first-child { border-left: 0; }
+.fp-items tr > :last-child { border-right: 0; }
+.fp-items td:last-child { text-align: right; white-space: nowrap; }
+.fp-items thead th { border-top: 0; font-weight: 400; text-align: center; }
+.fp-items tbody tr:last-child td { border-bottom: 0; }
+.fp-items tbody tr:first-child td:nth-child(-n+2) { text-align: center; }
+.fp-items th:nth-child(1) { width: 6%; }
+.fp-items th:nth-child(2) { width: 10%; }
+.fp-items th:nth-child(4) { width: 30%; }
+.fp-note { margin-top: 0.3em; font-size: 0.86em; }
+.fp-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; margin-top: 1.4em; }
+.fp-sign > .fp-qr { margin-left: 3em; }
+.fp-sign p { margin-bottom: 0.4em; }
+.fp-sign small { font-size: 1em; color: #9a9a9a; }
+.fp-qr { display: block; width: 6.2em; height: 6.2em; margin-bottom: 0.3em; fill: #111; }
+.fp-legal { display: grid; grid-template-columns: 1fr auto; gap: 0.6em 2em; margin-top: 2em; font-size: 0.66em; }
+.fp-legal span:first-child { grid-column: 1 / -1; padding-left: 6em; }
+
+/* Mask Data's verdict floats in the page's top margin, like the app's notice */
+.result {
+    position: absolute; top: 1.1em; left: 0; right: 0; width: max-content; max-width: calc(100% - 1.6em); margin: 0 auto;
+    display: flex; align-items: center; gap: 0.7em; padding: 0.4em 0.9em 0.4em 0.45em; border-radius: var(--radius-sm);
+    background: #fff; box-shadow: 0 0 0 1px rgb(27 53 88 / 0.12), var(--shadow-md);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 1.3em; line-height: 1.4; color: var(--slate-700);
 }
-.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2em; padding-bottom: 1.2em; margin-bottom: 1.6em; border-bottom: 2px solid var(--navy-600); }
-.page-head b { font-size: 1.6em; font-weight: 600; color: var(--navy-600); letter-spacing: -0.01em; }
-.page-head span { color: var(--slate-600); }
-.party { font-weight: 600; color: var(--navy-600); margin: 1.4em 0 0.6em; }
-.field { display: grid; grid-template-columns: 7em 1fr; padding: 0.35em 0; border-bottom: 1px solid var(--slate-100); }
-.field span:first-child { color: var(--slate-600); }
-.lines { margin-top: 2em; border-top: 1px solid var(--slate-200); }
-.line { display: flex; justify-content: space-between; gap: 2em; padding: 0.55em 0; border-bottom: 1px solid var(--slate-100); }
-.line span:last-child { white-space: nowrap; }
-.line:last-child { font-weight: 600; color: var(--navy-600); border-bottom: 0; }
-.result { display: flex; align-items: center; gap: 0.8em; margin-top: 2em; color: var(--slate-600); }
-.result .plate { font-size: 0.95em; line-height: 1.6; padding: 0.1em 0.6em; }
+.result .plate { font-size: 0.92em; line-height: 1.6; padding: 0.05em 0.55em; }
 
 /* A found value: tinted blue by the scan, then covered by the black box */
 .m { position: relative; border-radius: 2px; white-space: nowrap; }
@@ -291,20 +312,27 @@ section + section { border-top: var(--hair); }
 .pipe-steps li.done .n, .pipe-steps li.on .n { color: var(--blue-600); }
 @container (max-width: 560px) { .pipe-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Level meter: landing.js steps --lv from 1 to 9; the bars fill up to that level and the page shrinks with them, then both reset together */
-.levels { display: grid; align-content: start; gap: 16px; }
+/* Level meter: landing.js steps --lv from 1 to 9. Nine segments in the app's three bands (1-3, 4-6, 7-9) fill up,
+   the readout names the band, and the size bar shortens with each level; then everything resets together.
+   Without script it rests on level 9. */
+.levels { display: flex; flex-direction: column; gap: 20px; }
 .levels h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.lv { display: grid; grid-template-columns: 1fr 56px; align-items: end; gap: 20px; height: 120px; }
-.lv-bars { display: grid; grid-template-columns: repeat(9, 1fr); align-items: end; gap: 5px; height: 100%; }
-.lv-bars i { display: block; height: calc(20% + var(--l) * 9%); border-radius: 3px 3px 1px 1px; background: var(--navy-600); transition: background-color 200ms var(--ease); }
-html.js .lv-bars i:not(.on) { background: var(--slate-200); }
-.lv-doc { justify-self: center; width: 44px; height: 56px; overflow: visible; }
-.lv-doc g { transform-box: view-box; transform-origin: 50% 100%; transform: scale(calc(1 - var(--lv, 9) * 0.05)); transition: transform 360ms var(--ease); }
-.lv-doc rect { fill: #fff; stroke: var(--navy-600); stroke-width: 1.5; }
-.lv-doc path { stroke: var(--navy-200); stroke-width: 2; }
-.lv-scale { display: flex; justify-content: space-between; margin-right: 76px; font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--slate-600); }
-.levels figcaption { font-size: 14px; color: var(--slate-600); }
-.levels.reset .lv-bars i, .levels.reset .lv-doc g { transition-duration: 500ms; }
+.lv-read { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 18px; border-bottom: var(--hair); }
+.lv-num b { font: 500 44px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: -0.02em; color: var(--navy-600); }
+.lv-num small { margin-left: 6px; font: 500 14px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--slate-600); }
+.lv-name { font-size: 15px; font-weight: 600; color: var(--navy-600); }
+.lv-seg, .lv-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lv-seg span { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.lv-seg i { height: 10px; border-radius: 2px; background: var(--navy-600); transition: background-color 220ms var(--ease); }
+html.js .lv-seg i:not(.on) { background: var(--slate-200); }
+.lv-seg i.now { background: var(--blue-600); }
+.lv-groups { margin-top: 10px; font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--slate-600); }
+.lv-groups span { transition: color 220ms var(--ease); }
+.lv-groups .on { color: var(--navy-600); }
+.lv-size { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; font-size: 13px; color: var(--slate-600); }
+.lv-size .track i { background: var(--navy-600); transform: scaleX(calc(1 - (var(--lv, 9) - 1) * 0.06)); transition: transform 360ms var(--ease); }
+.levels figcaption { margin-top: auto; font-size: 14px; color: var(--slate-600); }
+.levels.reset .lv-seg i, .levels.reset .lv-groups span, .levels.reset .lv-size .track i { transition-duration: 520ms; }
 
 /* Privacy: one line out of the computer, with a lock on it. A document heads out and bounces off the lock;
  * then the licence key passes through, reaches the server and comes back. One 6s loop, while on screen. */
@@ -579,8 +607,8 @@ footer { padding: 64px 0 40px; border-top: var(--hair); font-size: 14px; color: 
     .stage { margin: 48px 0 0; }
     .window { border-radius: var(--radius-md); }
     .titlebar, .screen > img, .pick { display: none; }
-    .doc { position: static; width: auto; font-size: 12px; }
-    .page { padding: 24px 20px; }
+    .doc { position: static; width: auto; font-size: 13px; }
+    .page { padding: 68px 14px 24px; }
     .hero { padding-bottom: 56px; }
     .top nav > a:not(.btn) { display: none; }
     .top nav { gap: 12px; }
