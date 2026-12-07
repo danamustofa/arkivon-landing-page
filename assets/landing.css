@@ -113,9 +113,10 @@ a:hover { color: var(--navy-600); }
 .screen { position: relative; }
 .screen > img { display: block; width: 100%; height: auto; }
 
-/* Overlays line up with the screenshot (1440 x 900): Mask Data row in the tool list, and the page in the viewer */
-.pick { position: absolute; left: 6.6%; top: 37.2%; width: 18%; height: 3.9%; border-radius: var(--radius-md); background: rgb(50 116 166 / 0.12); }
-.doc { position: absolute; left: 32.64%; top: 4.78%; width: 56.46%; bottom: 0; font-size: 1.12cqw; }
+/* Overlays line up with the screenshot (1280 x 800 window at 1.5x, 1920 x 1200): Mask data row in the tool list
+   on the right, and the page in the viewer */
+.pick { position: absolute; left: 73.28%; top: 44.75%; width: 25.47%; height: 4%; border-radius: var(--radius-md); background: rgb(50 116 166 / 0.12); }
+.doc { position: absolute; left: 7.24%; top: 16.25%; width: 58.02%; bottom: 0; font-size: 1.12cqw; }
 
 .page {
     position: relative; height: 100%; overflow: hidden; padding: 3.2em 3.6em; background: #fff; color: #2b2f36;
