@@ -142,7 +142,7 @@ a:hover { color: var(--navy-600); }
 .fp-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; margin-top: 1.4em; }
 .fp-sign > .fp-qr { margin-left: 3em; }
 .fp-sign p { margin-bottom: 0.4em; }
-.fp-sign small { font-size: 1em; color: #9a9a9a; }
+.fp-sign small { font-size: 1em; color: #767676; }
 .fp-qr { display: block; width: 6.2em; height: 6.2em; margin-bottom: 0.3em; fill: #111; }
 .fp-legal { display: grid; grid-template-columns: 1fr auto; gap: 0.6em 2em; margin-top: 2em; font-size: 0.66em; }
 .fp-legal span:first-child { grid-column: 1 / -1; padding-left: 6em; }
